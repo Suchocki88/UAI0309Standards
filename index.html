@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 3.9 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .standards-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+        
+        .standard-description {
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .lesson-mapping {
+            background: white;
+            padding: 12px;
+            border-radius: 4px;
+            border-left: 3px solid #4caf50;
+            margin-top: 10px;
+        }
+        
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+        
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 3px solid #ff9800;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lesson 3.9: Synthesizing Prompt Engineering Skills</h1>
+            <div class="subtitle">Race for the Chocolate Activity</div>
+            <div class="lesson-info">Discussion Day | Standards Alignment</div>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <p>Lesson 3.9 synthesizes two weeks of prompt engineering learning through a collaborative competition that develops critical thinking, teamwork, and metacognitive awareness. Students apply conceptual understanding to challenging scenarios while building exam readiness and identifying knowledge gaps. This collaborative assessment activity aligns with multiple state and national standards through communication skills, problem-solving, self-assessment, and career readiness.</p>
+            </div>
+            
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="colorado">Colorado</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+            
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 3.9's Race for the Chocolate activity emphasizes collaborative problem-solving, evidence-based reasoning, and metacognitive reflection—core skills for college and career readiness.
+                    </div>
+                    
+                    <h3>English Language Arts - Speaking and Listening (Grades 9-10)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners on grades 9-10 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Teams must discuss reasoning for each answer, challenge perspectives respectfully, and build consensus through evidence-based argumentation during the competition phase.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1.c</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that relate the current discussion to broader themes or larger ideas; actively incorporate others into the discussion; and clarify, verify, or challenge ideas and conclusions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Students connect individual questions to broader Chapter 3 concepts, challenge teammates' reasoning, and verify understanding through discussion before committing to answers.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1.d</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives, summarize points of agreement and disagreement, and, when warranted, qualify or justify their own views and understanding and make new connections in light of the evidence and reasoning presented.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> When teams get answers wrong and must revise, they must identify points of disagreement, justify revised thinking, and make new connections to course content.</div>
+                    </div>
+                    
+                    <h3>English Language Arts - Writing (Grades 9-10)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.9-10.10</div>
+                        <div class="standard-description">Write routinely over extended time frames and shorter time frames for a range of discipline-specific tasks, purposes, and audiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Field journal reflections require students to assess their own learning, identify strengths and gaps, and evaluate exam readiness—metacognitive writing essential for self-directed learning.</div>
+                    </div>
+                    
+                    <h3>Career and Technical Education Standards</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MS-CTE.1</div>
+                        <div class="standard-description">Demonstrate employability skills required by business and industry including communication, critical thinking, and adaptability.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Activity develops collaborative problem-solving under time pressure, strategic thinking about resource allocation, and adaptability when initial approaches fail—all workplace-essential skills.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MS-CTE.3</div>
+                        <div class="standard-description">Apply technical skills and knowledge to solve real-world problems and develop strategies for future success.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Students apply conceptual knowledge about prompt engineering to novel scenarios, developing transferable problem-solving strategies for technology-integrated work environments.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Colorado Standards -->
+            <div id="colorado" class="standards-content">
+                <div class="standard-section">
+                    <h2>Colorado Academic Standards (CAS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 3.9 develops collaborative problem-solving, self-assessment, and strategic thinking—all central to Colorado's emphasis on preparing students for postsecondary and workforce success.
+                    </div>
+                    
+                    <h3>Reading, Writing, and Communicating - High School</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RWC.HS.1.1</div>
+                        <div class="standard-description">Use critical thinking skills to analyze author's craft and make informed decisions about quality and effectiveness of text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Students must critically analyze question stems and answer choices, identifying subtle distinctions between correct answers and sophisticated distractors based on conceptual understanding.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RWC.HS.2.1</div>
+                        <div class="standard-description">Participate in a range of collaborations to explore ideas and build knowledge.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Team-based format requires collaborative exploration of complex concepts, building collective knowledge through discussion and debate before reaching consensus.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RWC.HS.4.2</div>
+                        <div class="standard-description">Demonstrate critical literacy by analyzing how media messages are constructed and for what purposes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Questions are deliberately constructed with plausible distractors representing common misconceptions—students develop critical awareness of how assessment items reveal understanding vs. confusion.</div>
+                    </div>
+                    
+                    <h3>Career Development - High School</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CD.HS.2.1</div>
+                        <div class="standard-description">Demonstrate effective communication skills essential for career success including written, verbal and digital communication.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Students practice articulating reasoning clearly to teammates, defending positions with evidence, and revising thinking based on collaborative discussion—essential professional communication skills.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CD.HS.3.1</div>
+                        <div class="standard-description">Demonstrate the relationship between personal interests, skill development, and career opportunities.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Field journal reflection prompts students to assess their own learning strengths and gaps, connecting self-awareness to exam preparation and future skill development needs.</div>
+                    </div>
+                    
+                    <h3>Social Studies - High School</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.HS.1.1</div>
+                        <div class="standard-description">Analyze and evaluate sources and information for credibility, bias, accuracy, and relevance.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Students evaluate competing answer choices for accuracy and relevance to the question asked, distinguishing between partially correct and fully accurate responses.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 3.9 develops metacognitive awareness and collaborative problem-solving while synthesizing understanding of AI capabilities and limitations—essential for effective technology use.
+                    </div>
+                    
+                    <h3>1. Empowered Learner</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1a. Articulate and set personal learning goals</div>
+                        <div class="standard-description">Students articulate and set personal learning goals, develop strategies leveraging technology to achieve them and reflect on the learning process itself to improve learning outcomes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Field journal reflections require students to identify knowledge gaps, assess exam readiness, and determine which Chapter 3 concepts need further review—demonstrating metacognitive goal-setting.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1c. Use technology to seek feedback</div>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> The iterative submission process—receiving feedback on how many answers are wrong and revising—mirrors how students use AI feedback loops in their creative work, building understanding of productive iteration.</div>
+                    </div>
+                    
+                    <h3>6. Creative Communicator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">6d. Publish or present content</div>
+                        <div class="standard-description">Students publish or present content that customizes the message and medium for their intended audiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Teams must articulate their reasoning to each other, adapting explanations to help teammates understand concepts—practicing audience-aware communication essential for collaboration.</div>
+                    </div>
+                    
+                    <h3>7. Global Collaborator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">7c. Contribute constructively to project teams</div>
+                        <div class="standard-description">Students contribute constructively to project teams, assuming various roles and responsibilities to work effectively toward a common goal.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Teams must strategize (split up or stay together), delegate tasks, and collaborate under time pressure to achieve shared goal—practicing workplace-essential teamwork skills.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        While not explicitly coding-focused, Lesson 3.9 develops computational thinking through systematic problem-solving, pattern recognition in question types, and understanding of AI system behavior.
+                    </div>
+                    
+                    <h3>Impacts of Computing (Grades 9-12)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Questions testing understanding of RLHF labor ethics (Question 6) require students to evaluate social and economic impacts of AI development, connecting personal skill development to global labor issues.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-27</div>
+                        <div class="standard-description">Use tools and methods for collaboration on a project to increase connectivity of people in different cultures and career fields.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Collaborative problem-solving format develops teamwork skills essential for technology careers where diverse teams collaborate to solve complex problems.</div>
+                    </div>
+                    
+                    <h3>Algorithms and Programming (Grades 9-12)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-21</div>
+                        <div class="standard-description">Develop and use a series of test cases to verify that a program performs according to its design specifications.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Understanding that AI output quality depends on specific direction (Question 5) parallels software testing—both require criterion-based evaluation and systematic revision when results don't meet specifications.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 3.9's collaborative inquiry approach aligns with C3's emphasis on gathering evidence, developing arguments, and communicating conclusions through reasoned discourse.
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.5.9-12</div>
+                        <div class="standard-description">Determine the kinds of sources that will be helpful in answering compelling and supporting questions, taking into consideration multiple points of view represented in the sources, the types of sources available, and the potential uses of the sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Teams must draw on evidence from multiple Chapter 3 lessons to answer questions, synthesizing knowledge from different lesson types (Lesson Days, Lab Days, Discussion Days, Project Days) to support reasoning.</div>
+                    </div>
+                    
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Students synthesize understanding from two weeks of diverse learning experiences—hands-on experiments, creative work, ethical discussions—to answer challenging questions requiring integrated knowledge.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.3.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to detect inconsistencies in evidence in order to revise or strengthen claims.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> When teams receive feedback that some answers are wrong, they must revisit their reasoning, identify inconsistencies in their understanding, and revise their thinking based on re-examination of concepts.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources, while acknowledging counterclaims and evidentiary weaknesses.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> Teams must construct arguments for their answer choices using evidence from course content, acknowledge alternative interpretations (other answer choices), and defend their reasoning against challenges.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.3.9-12</div>
+                        <div class="standard-description">Present adaptations of arguments and explanations that feature evocative ideas and perspectives on issues and topics to reach a range of audiences and venues.</div>
+                        <div class="lesson-mapping"><strong>Lesson 3.9 Alignment:</strong> During whole-class review, students articulate their reasoning to diverse audiences (teammates, other teams, teacher), adapting explanations to help others understand their thinking process.</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
